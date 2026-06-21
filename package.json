@@ -1,0 +1,14 @@
+{
+  "name": "queue-cure-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm.cmd install --prefix server && npm.cmd install --prefix client",
+    "dev:server": "node server/server.js",
+    "dev:client": "npm.cmd run dev --prefix client",
+    "dev": "npx.cmd concurrently \"npm run dev:server\" \"npm run dev:client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
