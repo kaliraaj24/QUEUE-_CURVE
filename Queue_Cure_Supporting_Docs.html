@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queue Cure - Supporting Technical Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #14b8a6;
+      --secondary: #4f46e5;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --bg-light: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+      background-color: #ffffff;
+      padding: 0;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4rem 3rem;
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+      color: #ffffff;
+    }
+
+    .cover-header {
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1.5rem;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background-color: rgba(20, 184, 166, 0.15);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      color: #14b8a6;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .cover-title {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 40%, #99f6e4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-subtitle {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    .cover-middle {
+      margin: 4rem 0;
+    }
+
+    .doc-info-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      max-width: 500px;
+    }
+
+    .doc-info-label {
+      color: var(--primary-light);
+      font-weight: 700;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #64748b;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+    }
+
+    /* Content Layout */
+    .content-page {
+      padding: 4rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      font-weight: 700;
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      background-color: var(--bg-light);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: var(--secondary);
+    }
+
+    /* Lists */
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight-box {
+      background-color: var(--bg-light);
+      border-left: 4px solid var(--primary-light);
+      border-radius: 4px var(--radius) var(--radius) 4px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cover-page {
+        min-height: 100vh;
+        page-break-after: always;
+      }
+      .content-page {
+        padding: 2rem 0;
+        max-width: 100%;
+      }
+      @page {
+        margin: 1.6cm 1.2cm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover-page">
+    <div class="cover-header">
+      <span class="cover-badge">Technical Manual</span>
+      <h1 class="cover-title">Queue Cure</h1>
+      <p class="cover-subtitle">Supporting System Documentation & Reference Guide</p>
+    </div>
+
+    <div class="cover-middle">
+      <div class="doc-info-grid">
+        <div class="doc-info-label">Application Type</div>
+        <div>Full-Stack Real-Time Web Application</div>
+        
+        <div class="doc-info-label">Frameworks</div>
+        <div>React (Vite) & Node.js (Express)</div>
+        
+        <div class="doc-info-label">Protocol</div>
+        <div>WebSockets (Socket.IO)</div>
+        
+        <div class="doc-info-label">Author</div>
+        <div>Kaliraaj K M (kaliraaj24)</div>
+        
+        <div class="doc-info-label">Version</div>
+        <div>v1.0.0 (Production Release)</div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div><strong>Clinic Waiting Room System Documentation</strong></div>
+      <div>June 2026</div>
+    </div>
+  </div>
+
+  <!-- CONTENT PAGE -->
+  <div class="content-page">
+
+    <!-- USER GUIDE -->
+    <div class="section">
+      <h2 class="section-title">1. User Operation Guide</h2>
+      <p>The Queue Cure application displays two distinct, synchronized browser interfaces. Here is how to operate them:</p>
+      
+      <h3>1.1. The Receptionist Control Panel (<code>/receptionist</code>)</h3>
+      <p>Used by clinic desk operators to manage the list of patients, broadcast alerts, and modify doctor statuses:</p>
+      <ul>
+        <li><strong>Register Patient:</strong> Enter the patient's name, age (optional), and 10-digit phone number (optional). Clicking "Register & Issue Token" adds them to the queue and generates a token ticket (e.g. <code>T001</code>).</li>
+        <li><strong>Call Next Patient:</strong> Click "Call Next Patient" to transition the currently serving patient to "Served" and mark the next waiting patient as "Serving". This instantly rings the lobby display.</li>
+        <li><strong>Doctor Status Panel:</strong> Update the doctor's status (Available, Consulting, On Break, Offline), shifts, and expected return times.</li>
+        <li><strong>Live Broadcaster:</strong> Input text into the Announcement box and click "Publish" to update the scrolling marquee ticker across all waiting room screens.</li>
+      </ul>
+
+      <h3>1.2. Patient Waiting Room Display (<code>/</code>)</h3>
+      <p>Designed for flat-screen televisions in the clinic's waiting room lobby:</p>
+      <ul>
+        <li><strong>Now Serving Widget:</strong> Highlights the active token and patient name in large, animated typography.</li>
+        <li><strong>Upcoming Queue Ticker:</strong> Lists the next 5 upcoming patient tokens in line.</li>
+        <li><strong>Progress Gauge:</strong> Visualizes the percentage of daily patients already served.</li>
+        <li><strong>Wait Indicator:</strong> Provides a visual colored cue (Comfortable/Moderate/Busy) of estimated wait times based on average consultation speeds.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SOCKET.IO REGISTRY -->
+    <div class="section">
+      <h2 class="section-title">2. Socket.IO Websocket API Registry</h2>
+      <p>Websocket events are used to synchronize state changes between client and server without page refreshes. The following events are mapped:</p>
+      
+      <h3>2.1. Client to Server Events (Incoming)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Event Name</th>
+            <th>Payload Structure</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>requestState</code></td>
+            <td>None</td>
+            <td>Sent by clients on load to request the current database queue.</td>
+          </tr>
+          <tr>
+            <td><code>addPatient</code></td>
+            <td><code>{ name: String, age: String, phone: String }</code></td>
+            <td>Adds a patient, generates a token, and updates all clients.</td>
+          </tr>
+          <tr>
+            <td><code>callNext</code></td>
+            <td>None</td>
+            <td>Triggers serving the next patient in the waiting list.</td>
+          </tr>
+          <tr>
+            <td><code>updateAnnouncement</code></td>
+            <td><code>String (Message)</code></td>
+            <td>Updates and broadcasts the global scrolling marquee message.</td>
+          </tr>
+          <tr>
+            <td><code>updateDoctorStatus</code></td>
+            <td><code>{ status: String, currentShift: String, nextBreak: String }</code></td>
+            <td>Updates the duty doctor availability states.</td>
+          </tr>
+          <tr>
+            <td><code>resetQueue</code></td>
+            <td>None</td>
+            <td>Clears all entries in the daily token log.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.2. Server to Client Events (Outgoing)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Event Name</th>
+            <th>Payload Structure</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>initialState</code></td>
+            <td>Full Application State Object</td>
+            <td>Transmits complete queue, doctor, and clinic states to newly connected displays.</td>
+          </tr>
+          <tr>
+            <td><code>queueUpdated</code></td>
+            <td>Full Application State Object</td>
+            <td>Broadcasts when any patient is added, called, or queue is reset.</td>
+          </tr>
+          <tr>
+            <td><code>announcementUpdated</code></td>
+            <td><code>String (Message)</code></td>
+            <td>Broadcasts live marquee updates.</td>
+          </tr>
+          <tr>
+            <td><code>doctorStatusUpdated</code></td>
+            <td><code>Doctor Status Object</code></td>
+            <td>Broadcasts doctor shift changes.</td>
+          </tr>
+          <tr>
+            <td><code>patientAddedSuccess</code></td>
+            <td><code>{ token: String, name: String }</code></td>
+            <td>Triggers a local receptionist toast confirmation.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- REST API REFERENCE -->
+    <div class="section">
+      <h2 class="section-title">3. REST API Endpoint Reference</h2>
+      <p>The Express backend also exposes HTTP REST endpoints for diagnostic logging and basic monitoring:</p>
+      
+      <div class="highlight-box">
+        <p><strong>GET <code>/api/status</code></strong></p>
+        <p style="margin-bottom: 0.5rem; font-size: 0.95rem;">Returns the raw JSON state of the entire system for auditing or third-party dashboard integration.</p>
+        <p style="margin-bottom: 0.5rem; font-size: 0.9rem;"><strong>Example Response:</strong></p>
+        <pre style="background: #ffffff; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; overflow-x: auto;">
+{
+  "status": "Online",
+  "queue": [...],
+  "stats": {
+    "totalTokensIssuedToday": 5,
+    "patientsServedToday": 2,
+    "avgConsultationTime": 12
+  },
+  "doctorStatus": { ... },
+  "clinicInfo": { ... }
+}</pre>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>GET <code>/</code></strong></p>
+        <p style="margin-bottom: 0; font-size: 0.95rem;">Renders an admin splash page verifying that the API is online, and displays links to open the client dashboard.</p>
+      </div>
+    </div>
+
+    <!-- SYSTEM METRICS FORMULA -->
+    <div class="section">
+      <h2 class="section-title">4. Wait-Time Algorithmic Model</h2>
+      <p>The adaptive waiting room alert indicator computes estimated wait times dynamically using this formula:</p>
+      <div style="background-color: var(--bg-light); border: 1px solid var(--border); padding: 1rem; border-radius: var(--radius); text-align: center; font-family: monospace; font-size: 1.1rem; margin-bottom: 1.5rem;">
+        Estimated Wait (Mins) = Patients Waiting Count × Avg Consultation Speed (Mins)
+      </div>
+      <p>The UI matches the calculated result to three anxiety-reducing alert thresholds:</p>
+      <ul>
+        <li><strong>Wait &le; 15 mins:</strong> Displays a green badge (🟢 Comfortable Wait) signaling low wait friction.</li>
+        <li><strong>15 &lt; Wait &le; 45 mins:</strong> Displays an amber badge (🟡 Moderate Wait) signaling a normal clinic load.</li>
+        <li><strong>Wait &gt; 45 mins:</strong> Displays a red badge (🔴 Busy Hour) prompting patients that they have time to step out if needed.</li>
+      </ul>
+    </div>
+
+  </div>
+
+</body>
+</html>
